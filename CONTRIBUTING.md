@@ -90,8 +90,8 @@ knowwhen submit results/<experiment_id>/ --submitter "you" --out submissions/<mo
 Open a PR adding that file and a row to `docs/leaderboard.md`. Run both modes if you can:
 the agreement between them is more interesting than either number alone.
 
-`submit` will refuse a mocked run, a replayed cassette, a truncated run, a number without
-an interval, a submission missing one of the three headline figures, or one that does not
+`submit` will refuse a mocked run, a replayed cassette, a truncated run, a run over
+part of the 120 scenarios, a number without an interval, a submission missing one of the three headline figures, or one that does not
 carry its degenerate baselines. Those refusals are the feature.
 
 Check your result against the baselines before you write it up. `always-VERIFY` scores

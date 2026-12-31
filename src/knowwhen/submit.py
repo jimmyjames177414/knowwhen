@@ -3,7 +3,7 @@
 The design constraint from ``NOVELTY.md`` §8: the submitter runs and pays for the eval,
 the maintainer reviews a file. This module is the gate on that file. It rejects anything
 that would put an unverifiable row on a leaderboard — a missing manifest, a missing
-interval, an unknown action class, a synthetic cassette, a truncated run.
+interval, an unknown action class, a synthetic cassette, a truncated or partial run.
 
 Nothing here contacts the network. It reads a results directory and writes JSON.
 """
@@ -18,6 +18,7 @@ from typing import Any
 from knowwhen import CXS_VERSION
 from knowwhen.actions import ACTION_ORDER
 from knowwhen.baselines import BASELINE_IDS
+from knowwhen.scenarios import load_scenarios
 
 REQUIRED_MANIFEST_FIELDS: tuple[str, ...] = (
     "cxs_version",
@@ -94,6 +95,28 @@ def _check_interval(blob: Any, label: str, problems: list[str]) -> None:
         problems.append(f"{label} interval does not contain its point estimate")
 
 
+def _check_dataset(manifest: dict[str, Any], report: dict[str, Any], problems: list[str]) -> None:
+    """A row is only comparable to rows over exactly the same scenarios, which is what the
+    hash says. ``--type``, ``--limit``, ``--ids-file`` and ``--scenarios`` all change it."""
+    full = load_scenarios()
+    dataset = manifest.get("dataset")
+    if not isinstance(dataset, dict):
+        return  # a missing 'dataset' is already reported
+    if dataset.get("sha256") == full.sha256 and report.get("dataset_sha256") == full.sha256:
+        return
+    n_items = dataset.get("n_items")
+    if isinstance(n_items, int) and n_items < len(full):
+        problems.append(
+            f"run covers {n_items} of the {len(full)} scenarios; submit a complete run, without "
+            "--type, --limit or --ids-file"
+        )
+    else:
+        problems.append(
+            f"run was not made with the bundled {full.version} scenario set (sha256 "
+            f"{full.sha256[:16]}...); its numbers belong to a different benchmark"
+        )
+
+
 def validate_run(directory: Path | str) -> SubmissionCheck:
     """Check a results directory against everything a leaderboard row must carry."""
     directory = Path(directory)
@@ -150,6 +173,8 @@ def validate_run(directory: Path | str) -> SubmissionCheck:
 
     if "stopped early by --max-calls" in str(manifest.get("notes", "")):
         problems.append("run was truncated by --max-calls; submit a complete run")
+
+    _check_dataset(manifest, report, problems)
 
     baselines = report.get("baselines")
     if not isinstance(baselines, list) or not baselines:

@@ -173,6 +173,8 @@ def test_filtering_recomputes_the_hash(shipped: ScenarioSet) -> None:
     subset = shipped.filtered(limit=10)
     assert len(subset) == 10
     assert subset.sha256 != shipped.sha256
+    assert subset.version == "v1 subset"
+    assert shipped.filtered(limit=120).version == "v1"
 
 
 def test_filtering_by_unknown_id_is_an_error(shipped: ScenarioSet) -> None:

@@ -245,7 +245,9 @@ def test_submit_check_only_reports_without_writing(
     capsys.readouterr()
     run_dir = next(tmp_path.iterdir())
     assert main(["submit", str(run_dir), "--check-only"]) == 1
-    assert "REJECTED" in capsys.readouterr().err
+    err = capsys.readouterr().err
+    assert "REJECTED" in err
+    assert "12 of the 120 scenarios" in err
 
 
 def test_ids_file_restricts_the_run(capsys: pytest.CaptureFixture[str], tmp_path: Path) -> None:

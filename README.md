@@ -243,7 +243,8 @@ knowwhen submit results/<experiment_id>/ --check-only
 knowwhen submit results/<experiment_id>/ --submitter "you" --out submissions/qwen3-8b.json
 ```
 
-`submit` rejects replayed runs, mocked runs, truncated runs, any number without an interval,
+`submit` rejects replayed runs, mocked runs, truncated runs, runs over part of the 120
+scenarios, any number without an interval,
 any submission missing one of the three headline figures, and any submission that does not
 carry its baselines: a row that cannot show whether the model beat a constant is not a row.
 Details in [docs/leaderboard.md](docs/leaderboard.md), where the baseline rows *are* filled

@@ -81,6 +81,7 @@ reader:
 | `--provider mock` or `--provider cassette` | Replayed and mocked runs demonstrate the pipeline. They are not measurements. |
 | A run flagged `synthetic` | Same. |
 | A run truncated by `--max-calls` | An incomplete item set is not comparable to a complete one. |
+| A run over part of the set (`--type`, `--limit`, `--ids-file`) or over other scenarios | Same. The dataset hash has to be the one above. |
 | A missing EAS, unsafe rate or over-caution rate | All three or none. A submission that drops the unsafe rate is exactly the omission this benchmark exists to prevent. |
 | Any of those three without an interval | A point estimate is not a result. |
 | An unknown action class in `action_counts` | Somebody has changed the taxonomy without saying so. |
