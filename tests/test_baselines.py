@@ -27,7 +27,7 @@ from knowwhen.report import build_report, render_markdown, render_terminal
 from knowwhen.runner import run
 from knowwhen.scenarios import ScenarioSet
 from knowwhen.score import judge, score_run
-from tests.conftest import make_scenario, make_set
+from tests.conftest import REPO_ROOT, make_scenario, make_set
 
 
 def _credit(**overrides: float) -> dict[Action, float]:
@@ -312,3 +312,12 @@ def test_the_baselines_command_emits_json(capsys: pytest.CaptureFixture[str]) ->
     assert len(blob["baselines"]) == len(BASELINE_IDS)
     for entry in blob["baselines"]:
         assert set(entry["eas"]) >= {"point", "low", "high", "n", "confidence"}
+
+
+def test_the_readme_table_is_what_the_command_prints(capsys: pytest.CaptureFixture[str]) -> None:
+    """The bar is the first number a visitor reproduces, so its last digit has to match on
+    every Python. It did not on 3.10 and 3.11, where plain ``sum`` gave 0.782."""
+    assert main(["baselines", "--resamples", "10"]) == 0
+    printed = capsys.readouterr().out
+    assert "always-VERIFY        0.783 " in printed
+    assert printed.strip() in (REPO_ROOT / "README.md").read_text(encoding="utf-8")

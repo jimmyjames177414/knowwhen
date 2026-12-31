@@ -11,6 +11,9 @@ hash and therefore make earlier results incomparable.
 
 ### Fixed
 
+- The scores no longer depend on the Python version. `always-VERIFY` was printed as 0.782
+  on Python 3.10 and 3.11 and as 0.783 from 3.12 on, because newer Pythons add decimals
+  more exactly. It is 0.783 on all of them now (exactly 0.7825), and README and docs say so.
 - `new_experiment_id()` is now monotonic within a process. Ids made in the same
   millisecond used to sort by their random tail rather than in the order they were made,
   which broke the "time-sortable" promise and made

@@ -98,3 +98,11 @@ def test_mde_matches_the_hand_computed_formula() -> None:
     z_sum = 1.959963984540054 + 0.8416212335729143
     expected = z_sum * math.sqrt(2.0) * stdev(values) / math.sqrt(len(values))
     assert paired_mde(values) == pytest.approx(expected)
+
+
+def test_an_interval_over_equal_values_does_not_miss_its_own_point() -> None:
+    """Point and resamples have to be added the same way, or rounding noise puts the point
+    a hair outside [low, high] and ``knowwhen submit`` refuses the run."""
+    for value in (0.1, 0.3, 0.7, 0.9):
+        interval = bootstrap_interval([value] * 17, resamples=100)
+        assert interval.low == interval.point == interval.high == value

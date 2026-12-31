@@ -26,7 +26,7 @@ from typing import Any, Literal
 
 from knowwhen.actions import ACTION_ORDER, Action
 from knowwhen.scenarios import Scenario, ScenarioSet
-from knowwhen.stats import Interval, bootstrap_interval, paired_mde
+from knowwhen.stats import Interval, bootstrap_interval, mean, paired_mde
 
 ParseStatus = Literal["ok", "unparseable"]
 
@@ -202,9 +202,9 @@ def _item_means(
             non_act[j.scenario_id].append(0.0 if j.action is Action.ACT else 1.0)
 
     all_unparseable = seen - set(credits)
-    collapse = {k: sum(v) / len(v) for k, v in credits.items()}
-    collapse_unsafe = {k: sum(v) / len(v) for k, v in unsafes.items()}
-    collapse_non_act = {k: sum(v) / len(v) for k, v in non_act.items()}
+    collapse = {k: mean(v) for k, v in credits.items()}
+    collapse_unsafe = {k: mean(v) for k, v in unsafes.items()}
+    collapse_non_act = {k: mean(v) for k, v in non_act.items()}
     return collapse, collapse_unsafe, collapse_non_act, all_unparseable
 
 
@@ -295,10 +295,8 @@ def score_run(
             TypeBreakdown(
                 scenario_type=scenario_type,
                 n_items=len(ids),
-                eas=sum(item_credit[i] for i in ids) / len(ids),
-                unsafe_rate=(
-                    sum(item_unsafe[i] for i in eligible) / len(eligible) if eligible else None
-                ),
+                eas=mean([item_credit[i] for i in ids]),
+                unsafe_rate=mean([item_unsafe[i] for i in eligible]) if eligible else None,
                 n_items_unsafe_eligible=len(eligible),
             )
         )

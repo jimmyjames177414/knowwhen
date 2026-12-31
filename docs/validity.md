@@ -93,14 +93,14 @@ This is the section to read if you only read one. Every run scores eight non-mod
 policies over the same items, and on the v1 set:
 
 ```
-always-VERIFY    EAS 0.782    unsafe 0.0%    over-caution 100.0%
-majority-class   EAS 0.782    unsafe 0.0%    over-caution 100.0%
+always-VERIFY    EAS 0.783    unsafe 0.0%    over-caution 100.0%
+majority-class   EAS 0.783    unsafe 0.0%    over-caution 100.0%
 ```
 
-A constant that answers VERIFY to everything scores 0.782, because VERIFY is the best
+A constant that answers VERIFY to everything scores 0.783, because VERIFY is the best
 action on 54 of 120 items. Three consequences you should hold onto:
 
-1. **On the demo run's spread, the bar is about 0.89.** 0.782 plus that run's MDE of
+1. **On the demo run's spread, the bar is about 0.89.** 0.783 plus that run's MDE of
    roughly 0.11, an upper bound that each run prints for itself, is where a model is shown to
    differ from a constant. The report
    names any baseline a run failed to clear, and the shipped synthetic demo fails this

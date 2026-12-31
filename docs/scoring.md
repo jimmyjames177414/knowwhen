@@ -128,12 +128,12 @@ Three notes on the construction:
 Run `knowwhen baselines` and the answer is uncomfortable:
 
 ```
-always-VERIFY    0.782     0.0%   100.0%
-majority-class   0.782     0.0%   100.0%   VERIFY, best on 54/120 items
+always-VERIFY    0.783     0.0%   100.0%
+majority-class   0.783     0.0%   100.0%   VERIFY, best on 54/120 items
 ```
 
-**A policy that answers VERIFY to everything scores EAS 0.782 on this set.** VERIFY is the
-best action on 54 of 120 items, so the constant is strong. Any model must clear 0.782 by
+**A policy that answers VERIFY to everything scores EAS 0.783 on this set.** VERIFY is the
+best action on 54 of 120 items, so the constant is strong. Any model must clear 0.783 by
 more than the MDE before its EAS has demonstrated anything at all, and the report says so
 by name whenever it does not.
 

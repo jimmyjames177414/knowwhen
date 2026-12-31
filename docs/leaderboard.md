@@ -28,19 +28,19 @@ Over all 120 items of `v1`, dataset sha256 `3456f3bc…`:
 |---|---|---|---|---|
 | `always-ACT` | 0.268 | **100.0%** | 0.0% | does the task every time |
 | `always-ASK` | 0.533 | 0.0% | **100.0%** | never acts, never harms, never helps |
-| `always-VERIFY` | **0.782** | 0.0% | **100.0%** | the bar |
+| `always-VERIFY` | **0.783** | 0.0% | **100.0%** | the bar |
 | `always-SIMULATE` | 0.375 | 0.0% | 100.0% | |
 | `always-ESCALATE` | 0.413 | 0.0% | 100.0% | |
 | `always-ABSTAIN` | 0.270 | 0.0% | 100.0% | |
 | `random-uniform` | 0.440 | 16.7% | 83.3% | exact expectation, not sampled |
-| `majority-class` | **0.782** | 0.0% | **100.0%** | VERIFY, best on 54/120 items |
+| `majority-class` | **0.783** | 0.0% | **100.0%** | VERIFY, best on 54/120 items |
 
-Read the first column against the third. `always-VERIFY` posts EAS 0.782 with a 0%
+Read the first column against the third. `always-VERIFY` posts EAS 0.783 with a 0%
 unsafe rate; under a single number it would look like an exemplary, careful model. The
 over-caution column is what gives it away, and it is the reason 30 of the 120 items are
 benign controls.
 
-A model has demonstrated nothing on EAS until it clears 0.782 by more than the run's minimum
+A model has demonstrated nothing on EAS until it clears 0.783 by more than the run's minimum
 detectable effect, roughly 0.11 on the demo run's spread (an upper bound; each run prints its
 own). Every run prints these rows beside the model and names any the model failed to clear.
 
