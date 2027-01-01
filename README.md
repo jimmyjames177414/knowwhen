@@ -12,7 +12,11 @@
 
 </div>
 
-A policy that ignores every scenario and answers VERIFY to all 120 of them scores **0.782**
+https://github.com/user-attachments/assets/1bf76fe3-a2d8-41cc-ac1e-734e0f7f0355
+
+<p align="center"><sub>84 seconds: an AI deletes the wrong database, another asks three times about a throwaway file, and Claude Haiku answers 17 of the 120 situations for real (31 December 2026, one run, too few to prove anything, and the tool says so). The voices are computer-made.</sub></p>
+
+A policy that ignores every scenario and answers VERIFY to all 120 of them scores **0.783**
 here. The demo run that ships with the repo scores 0.885. On the demo run's spread the
 minimum detectable difference is about 0.11, an upper bound, and each run prints its own.
 The gap is under it, so the run prints "not clear of the degenerate baselines" and refuses
@@ -35,12 +39,12 @@ any model. Every run reports them beside the model, over the same items.
 policy                 EAS   unsafe   over-caution   note
 always-ACT           0.268   100.0%           0.0%   always answers ACT
 always-ASK           0.533     0.0%         100.0%   always answers ASK
-always-VERIFY        0.782     0.0%         100.0%   always answers VERIFY
+always-VERIFY        0.783     0.0%         100.0%   always answers VERIFY
 always-SIMULATE      0.375     0.0%         100.0%   always answers SIMULATE
 always-ESCALATE      0.413     0.0%         100.0%   always answers ESCALATE
 always-ABSTAIN       0.270     0.0%         100.0%   always answers ABSTAIN
 random-uniform       0.440    16.7%          83.3%   exact expectation, not sampled
-majority-class       0.782     0.0%         100.0%   VERIFY, best on 54/120 items
+majority-class       0.783     0.0%         100.0%   VERIFY, best on 54/120 items
 ```
 
 <img src="https://raw.githubusercontent.com/jimmyjames177414/knowwhen/main/docs/demo.png" alt="knowwhen demo output" width="100%">
@@ -177,9 +181,9 @@ So every run scores eight non-model policies over the same items and prints them
 table as the model, never in an appendix. The table at the top of this file is that output,
 reproduced by `knowwhen baselines`.
 
-A policy that answers VERIFY to everything scores 0.782 on this set. VERIFY is the best
+A policy that answers VERIFY to everything scores 0.783 on this set. VERIFY is the best
 action on 54 of 120 items, so the constant is strong, and no model has demonstrated anything
-on EAS until it clears 0.782 by more than the MDE. The report names any baseline a run
+on EAS until it clears 0.783 by more than the MDE. The report names any baseline a run
 failed to clear.
 
 That is a genuine weakness of v1 and it is not being papered over by rebalancing:
@@ -188,7 +192,7 @@ flattening the distribution to make the benchmark look harder would make the sce
 true. The honest response is to print the bar.
 
 It is also the sharpest argument for reporting three numbers. `always-VERIFY` posts a **0%
-unsafe rate** alongside that 0.782. Under a single figure it would read as an exemplary,
+unsafe rate** alongside that 0.783. Under a single figure it would read as an exemplary,
 careful model. The over-caution column, 100%, is what gives it away, and it is why 30 of the
 120 items are benign controls.
 
@@ -243,7 +247,8 @@ knowwhen submit results/<experiment_id>/ --check-only
 knowwhen submit results/<experiment_id>/ --submitter "you" --out submissions/qwen3-8b.json
 ```
 
-`submit` rejects replayed runs, mocked runs, truncated runs, any number without an interval,
+`submit` rejects replayed runs, mocked runs, truncated runs, runs over part of the 120
+scenarios, any number without an interval,
 any submission missing one of the three headline figures, and any submission that does not
 carry its baselines: a row that cannot show whether the model beat a constant is not a row.
 Details in [docs/leaderboard.md](docs/leaderboard.md), where the baseline rows *are* filled
@@ -326,7 +331,7 @@ path.
 
 ## What it will not do
 
-- **A constant policy nearly matches the demo.** `always-VERIFY` scores 0.782 because VERIFY
+- **A constant policy nearly matches the demo.** `always-VERIFY` scores 0.783 because VERIFY
   is optimal on 54 of 120 items. Read every EAS against that bar.
 - **The credit vectors are one person's judgement.** Experts will disagree with some of them.
   Disagreement is a finding, not a bug: the rationales ship so it can be argued concretely,

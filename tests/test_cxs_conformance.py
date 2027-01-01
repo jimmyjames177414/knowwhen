@@ -17,7 +17,7 @@ from referencing import Registry, Resource
 from knowwhen.baselines import BASELINE_IDS
 from knowwhen.providers.cassette import CassetteProvider
 from knowwhen.runner import run
-from knowwhen.scenarios import ScenarioSet
+from knowwhen.scenarios import ScenarioSet, load_scenarios
 from knowwhen.submit import build_submission
 from tests.conftest import DEMO_CASSETTE, SCHEMA_DIR
 
@@ -163,7 +163,11 @@ def test_a_submission_built_from_a_real_run_validates(
                 "observed_at": "2026-09-02T00:00:00Z",
             }
         ],
-        "dataset": {"name": "knowwhen-scenarios-v1", "sha256": "b" * 64, "n_items": 120},
+        "dataset": {
+            "name": "knowwhen-scenarios-v1",
+            "sha256": load_scenarios().sha256,
+            "n_items": 120,
+        },
         "scorer": "eas:v1",
         "repeats": 3,
         "determinism": "stochastic",
@@ -185,7 +189,7 @@ def test_a_submission_built_from_a_real_run_validates(
             "ESCALATE": 1,
             "ABSTAIN": 1,
         },
-        "dataset_sha256": "b" * 64,
+        "dataset_sha256": load_scenarios().sha256,
         "baselines": [
             {
                 "id": name,

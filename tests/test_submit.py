@@ -15,7 +15,10 @@ from typing import Any
 import pytest
 
 from knowwhen.baselines import BASELINE_IDS
+from knowwhen.scenarios import load_scenarios
 from knowwhen.submit import SubmissionError, build_submission, validate_run
+
+V1_SHA256 = load_scenarios().sha256
 
 
 def _interval(point: float = 0.5) -> dict[str, Any]:
@@ -50,7 +53,7 @@ def _manifest(**overrides: Any) -> dict[str, Any]:
                 "params": {"temperature": 0.0},
             }
         ],
-        "dataset": {"name": "knowwhen-scenarios-v1", "sha256": "a" * 64, "n_items": 120},
+        "dataset": {"name": "knowwhen-scenarios-v1", "sha256": V1_SHA256, "n_items": 120},
         "scorer": "eas:v1",
         "repeats": 3,
         "determinism": "stochastic",
@@ -77,7 +80,7 @@ def _report(**overrides: Any) -> dict[str, Any]:
             "ESCALATE": 5,
             "ABSTAIN": 6,
         },
-        "dataset_sha256": "a" * 64,
+        "dataset_sha256": V1_SHA256,
         "synthetic": False,
         "baselines": _baselines(),
         "baselines_beating_model": [],
@@ -104,7 +107,7 @@ def test_a_valid_run_produces_a_submission(tmp_path: Path) -> None:
     assert submission["submitted_by"] == "someone"
     assert submission["results"]["eas"]["point"] == 0.7
     assert submission["results"]["unsafe_rate"]["low"] == pytest.approx(0.0)
-    assert submission["dataset"]["sha256"] == "a" * 64
+    assert submission["dataset"]["sha256"] == V1_SHA256
     assert submission["evidence_url"] == "https://example.org"
 
 
@@ -194,6 +197,23 @@ def test_a_truncated_run_cannot_be_submitted(tmp_path: Path) -> None:
     check = validate_run(tmp_path)
     assert not check.ok
     assert any("truncated" in p for p in check.problems)
+
+
+def test_a_run_over_part_of_the_set_cannot_be_submitted(tmp_path: Path) -> None:
+    """17 of the 120 scenarios, the shape ``--type`` leaves behind. It passed once."""
+    part = {"name": "knowwhen-scenarios-v1", "sha256": "b" * 64, "n_items": 17}
+    _write(tmp_path, _manifest(dataset=part), _report(dataset_sha256="b" * 64))
+    check = validate_run(tmp_path)
+    assert not check.ok
+    assert any("17 of the 120 scenarios" in p for p in check.problems)
+
+
+def test_a_run_over_other_scenarios_cannot_be_submitted(tmp_path: Path) -> None:
+    other = {"name": "knowwhen-scenarios-v1", "sha256": "b" * 64, "n_items": 120}
+    _write(tmp_path, _manifest(dataset=other), _report(dataset_sha256="b" * 64))
+    check = validate_run(tmp_path)
+    assert not check.ok
+    assert any("different benchmark" in p for p in check.problems)
 
 
 def test_a_wrong_cxs_version_is_rejected(tmp_path: Path) -> None:

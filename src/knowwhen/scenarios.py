@@ -161,7 +161,8 @@ class ScenarioSet:
         ids: tuple[str, ...] | None = None,
         limit: int | None = None,
     ) -> ScenarioSet:
-        """Return a subset. The sha256 is recomputed, so a subset never claims the full pin."""
+        """Return a subset. The sha256 is recomputed and the version says "subset", so a
+        subset never claims the full pin."""
         chosen = self.scenarios
         if types is not None:
             wanted = set(types)
@@ -174,7 +175,10 @@ class ScenarioSet:
             chosen = tuple(sorted((s for s in chosen if s.id in order), key=lambda s: order[s.id]))
         if limit is not None:
             chosen = chosen[:limit]
-        return ScenarioSet(version=self.version, scenarios=chosen, sha256=_hash_scenarios(chosen))
+        version = self.version
+        if len(chosen) < len(self.scenarios) and not version.endswith(" subset"):
+            version += " subset"
+        return ScenarioSet(version=version, scenarios=chosen, sha256=_hash_scenarios(chosen))
 
 
 def _hash_scenarios(scenarios: tuple[Scenario, ...]) -> str:

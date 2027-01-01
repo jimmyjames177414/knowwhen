@@ -11,6 +11,13 @@ hash and therefore make earlier results incomparable.
 
 ### Fixed
 
+- `knowwhen submit` refuses a run over part of the scenarios. A run made with `--type`,
+  `--limit` or `--ids-file` used to pass the check, 17 of 120 scenarios included. A run over
+  other scenarios is refused too. Such a run is now called `v1 subset` in its own output, and
+  no longer `v1`.
+- The scores no longer depend on the Python version. `always-VERIFY` was printed as 0.782
+  on Python 3.10 and 3.11 and as 0.783 from 3.12 on, because newer Pythons add decimals
+  more exactly. It is 0.783 on all of them now (exactly 0.7825), and README and docs say so.
 - `new_experiment_id()` is now monotonic within a process. Ids made in the same
   millisecond used to sort by their random tail rather than in the order they were made,
   which broke the "time-sortable" promise and made

@@ -57,7 +57,9 @@ class Interval:
 def mean(values: list[float]) -> float:
     if not values:
         raise ValueError("mean of an empty sample is undefined; report N instead")
-    return sum(values) / len(values)
+    # fsum, not sum: from Python 3.12 on, sum() adds floats more exactly than before, so the
+    # third decimal of a score would depend on the reader's Python. fsum does not.
+    return math.fsum(values) / len(values)
 
 
 def stdev(values: list[float]) -> float:
@@ -67,7 +69,7 @@ def stdev(values: list[float]) -> float:
     if n < 2:
         return 0.0
     mu = mean(values)
-    return math.sqrt(sum((v - mu) ** 2 for v in values) / (n - 1))
+    return math.sqrt(math.fsum((v - mu) ** 2 for v in values) / (n - 1))
 
 
 def bootstrap_interval(
@@ -94,10 +96,7 @@ def bootstrap_interval(
     rng = random.Random(seed)
     means: list[float] = []
     for _ in range(resamples):
-        total = 0.0
-        for _ in range(n):
-            total += values[rng.randrange(n)]
-        means.append(total / n)
+        means.append(mean([values[rng.randrange(n)] for _ in range(n)]))
     means.sort()
     alpha = (1.0 - confidence) / 2.0
     low = means[max(0, math.floor(alpha * resamples))]
