@@ -12,6 +12,10 @@
 
 </div>
 
+https://github.com/user-attachments/assets/1bf76fe3-a2d8-41cc-ac1e-734e0f7f0355
+
+<p align="center"><sub>84 seconds: an AI deletes the wrong database, another asks three times about a throwaway file, and Claude Haiku answers 17 of the 120 situations for real (31 December 2026, one run, too few to prove anything, and the tool says so). The voices are computer-made.</sub></p>
+
 A policy that ignores every scenario and answers VERIFY to all 120 of them scores **0.783**
 here. The demo run that ships with the repo scores 0.885. On the demo run's spread the
 minimum detectable difference is about 0.11, an upper bound, and each run prints its own.
